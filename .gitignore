@@ -1,0 +1,10 @@
+.env.local
+.env.*.local
+node_modules/
+.next/
+out/
+*.tsbuildinfo
+PrivyVote_PRD.docx
+AGENTS.md
+CLAUDE.md
+.claude/
