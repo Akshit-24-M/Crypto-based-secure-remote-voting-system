@@ -1,15 +1,15 @@
-// components/ui/step-indicator.tsx — Visual stepper for voter flow
+// components/ui/step-indicator.tsx - Visual stepper for voter flow
 'use client';
 
 import { cn } from '@/lib/utils';
 import type { VotingStep } from '@/store/vote.store';
 
 const STEPS: { id: VotingStep; label: string; icon: string }[] = [
-  { id: 'auth-aadhaar', label: 'Identity', icon: '🪪' },
-  { id: 'auth-otp', label: 'Verify', icon: '🔐' },
-  { id: 'ballot', label: 'Vote', icon: '🗳️' },
-  { id: 'confirm', label: 'Confirm', icon: '✅' },
-  { id: 'receipt', label: 'Receipt', icon: '🧾' },
+  { id: 'officer-verify', label: 'Officer Check', icon: 'ID' },
+  { id: 'voter-confirm', label: 'Handoff', icon: 'OK' },
+  { id: 'ballot', label: 'Vote', icon: 'V' },
+  { id: 'confirm', label: 'Confirm', icon: 'C' },
+  { id: 'receipt', label: 'Receipt', icon: 'R' },
 ];
 
 interface StepIndicatorProps {
@@ -28,7 +28,6 @@ export function StepIndicator({ currentStep, className }: StepIndicatorProps) {
 
         return (
           <div key={step.id} className="flex items-center">
-            {/* Step circle */}
             <div
               className={cn(
                 'flex items-center gap-2 px-3 py-2 rounded-full transition-all duration-500',
@@ -37,7 +36,7 @@ export function StepIndicator({ currentStep, className }: StepIndicatorProps) {
                 !isActive && !isCompleted && 'opacity-30'
               )}
             >
-              <span className="text-base">{step.icon}</span>
+              <span className="text-[10px] font-bold tracking-wide">{step.icon}</span>
               <span
                 className={cn(
                   'text-xs font-medium hidden sm:inline',
@@ -49,7 +48,6 @@ export function StepIndicator({ currentStep, className }: StepIndicatorProps) {
                 {step.label}
               </span>
             </div>
-            {/* Connector */}
             {i < STEPS.length - 1 && (
               <div
                 className={cn(

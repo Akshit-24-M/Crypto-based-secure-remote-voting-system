@@ -6,12 +6,37 @@ export type ElectionPhase = 'registration' | 'voting' | 'shuffling' | 'tallying'
 
 export interface Voter {
   id: string;
-  aadhaarHash: string;
+  voterIdHash: string;
   name: string;
+  state: string;
+  district: string;
   constituency: string;
+  eligibleBooth: string;
   hasVoted: boolean;
-  otpVerified: boolean;
   registeredAt: string;
+}
+
+export interface ElectoralRollEntry {
+  voterId: string;
+  name: string;
+  state: string;
+  district: string;
+  constituency: string;
+  eligibleBooth: string;
+}
+
+export interface VerifiedVotingSession {
+  id: string;
+  voterHash: string;
+  voterName: string;
+  maskedVoterId: string;
+  state: string;
+  district: string;
+  constituency: string;
+  eligibleBooth: string;
+  createdAt: string;
+  expiresAt: number;
+  used: boolean;
 }
 
 export interface Candidate {
@@ -57,7 +82,7 @@ export interface AuditLog {
   source: string; // 'auth' | 'vote' | 'shuffle' | 'tally' | 'attack' | 'system'
 }
 
-export type AttackType = 'tamper' | 'duplicate' | 'mitm' | 'replay';
+export type AttackType = 'tamper' | 'duplicate' | 'fake' | 'replay';
 
 export interface AttackResult {
   type: AttackType;

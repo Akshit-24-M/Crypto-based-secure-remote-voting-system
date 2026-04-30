@@ -70,13 +70,13 @@ export function decryptVote(
 }
 
 /**
- * Hash voter identity (Aadhaar-style ID) using SHA-256
+ * Hash voter identity (Voter ID) using SHA-256
  * This creates an irreversible anonymous identifier
  */
-export function hashVoterIdentity(aadhaarId: string): string {
+export function hashVoterIdentity(voterId: string): string {
   return crypto
     .createHash('sha256')
-    .update(aadhaarId + 'privyvote-voter-salt')
+    .update(voterId + 'privyvote-voter-salt')
     .digest('hex');
 }
 
@@ -106,14 +106,6 @@ export function generateReceiptHash(
     .digest('hex')
     .slice(0, 16)
     .toUpperCase();
-}
-
-/**
- * Generate a mock OTP (6-digit)
- * For demo: always returns '123456' to make testing easy
- */
-export function generateOTP(): string {
-  return '123456';
 }
 
 /**

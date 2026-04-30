@@ -1,8 +1,8 @@
 // store/vote.store.ts — Client-side Zustand store for PrivyVote session
 import { create } from 'zustand';
-import type { UserRole, VoteReceipt, ElectionPhase } from '@/types/vote';
+import type { UserRole, VoteReceipt, ElectionPhase, VerifiedVotingSession } from '@/types/vote';
 
-export type VotingStep = 'auth-aadhaar' | 'auth-otp' | 'ballot' | 'confirm' | 'receipt';
+export type VotingStep = 'officer-verify' | 'voter-confirm' | 'ballot' | 'confirm' | 'receipt';
 
 interface VoteState {
   // Role
@@ -11,10 +11,12 @@ interface VoteState {
 
   // Auth
   isAuthenticated: boolean;
+  sessionId: string;
   voterHash: string;
   voterName: string;
-  aadhaarId: string;
-  setAuthenticated: (hash: string, name: string, aadhaarId: string) => void;
+  verifiedSession: VerifiedVotingSession | null;
+  setVerifiedSession: (session: VerifiedVotingSession) => void;
+  setReadyToVote: () => void;
   clearAuth: () => void;
 
   // Voting flow
@@ -40,27 +42,31 @@ export const useVoteStore = create<VoteState>((set) => ({
   setRole: (role) => set({ role }),
 
   isAuthenticated: false,
+  sessionId: '',
   voterHash: '',
   voterName: '',
-  aadhaarId: '',
-  setAuthenticated: (hash, name, aadhaarId) =>
+  verifiedSession: null,
+  setVerifiedSession: (session) =>
     set({
       isAuthenticated: true,
-      voterHash: hash,
-      voterName: name,
-      aadhaarId,
-      currentStep: 'ballot',
+      sessionId: session.id,
+      voterHash: session.voterHash,
+      voterName: session.voterName,
+      verifiedSession: session,
+      currentStep: 'voter-confirm',
     }),
+  setReadyToVote: () => set({ currentStep: 'ballot' }),
   clearAuth: () =>
     set({
       isAuthenticated: false,
+      sessionId: '',
       voterHash: '',
       voterName: '',
-      aadhaarId: '',
-      currentStep: 'auth-aadhaar',
+      verifiedSession: null,
+      currentStep: 'officer-verify',
     }),
 
-  currentStep: 'auth-aadhaar',
+  currentStep: 'officer-verify',
   setStep: (step) => set({ currentStep: step }),
   selectedCandidateId: null,
   selectCandidate: (id) => set({ selectedCandidateId: id }),
@@ -74,10 +80,11 @@ export const useVoteStore = create<VoteState>((set) => ({
   resetSession: () =>
     set({
       isAuthenticated: false,
+      sessionId: '',
       voterHash: '',
       voterName: '',
-      aadhaarId: '',
-      currentStep: 'auth-aadhaar',
+      verifiedSession: null,
+      currentStep: 'officer-verify',
       selectedCandidateId: null,
       receipt: null,
     }),
